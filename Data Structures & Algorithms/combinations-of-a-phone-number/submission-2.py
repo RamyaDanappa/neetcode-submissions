@@ -1,0 +1,31 @@
+class Solution:
+    DIGIT_MAP: dict={
+        "2": "abc",
+        "3": "def",
+        "4": "ghi",
+        "5": "jkl",
+        "6": "mno",
+        "7": "pqrs",
+        "8": "tuv",
+        "9": "wxyz",
+    }
+
+    def letterCombinations(self, digits: str) -> list[str]:
+        if not digits:
+            return []
+
+        res = []
+        slate = []
+
+        def backtrack(idx: int) -> None:
+            if idx == len(digits):
+                res.append("".join(slate))
+                return
+
+            for char in self.DIGIT_MAP[digits[idx]]:
+                slate.append(char)
+                backtrack(idx + 1)
+                slate.pop()
+
+        backtrack(0)
+        return res
